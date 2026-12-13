@@ -1,0 +1,32 @@
+appId: com.robloxexecutorx.app
+productName: ROBLOX EXECUTOR X
+copyright: Copyright © 2026 Roblox Executor X
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/wasmoon/**/*
+  - node_modules/sql.js/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ROBLOX EXECUTOR X
+portable:
+  artifactName: "${productName}-${version}-Portable.${ext}"
